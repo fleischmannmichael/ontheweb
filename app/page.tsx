@@ -1,9 +1,28 @@
 import Link from "next/link";
 import { ProjectCard } from "@/components/ProjectCard";
 import { BlogPostRow } from "@/components/BlogPostRow";
-import { getFeaturedProjects, getAllPostMeta } from "@/lib/content";
+import { PageText } from "@/components/Mdx";
+import {
+  getFeaturedProjects,
+  getAllPostMeta,
+  readContentFile,
+} from "@/lib/content";
+import { pageMetadata, site } from "@/lib/site";
+
+export const metadata = pageMetadata({ path: "/" });
+
+// Tells search engines whose site this is and which profiles belong to it.
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: site.fullName,
+  url: site.url,
+  description: site.description,
+  sameAs: [site.github, site.linkedin],
+};
 
 export default function HomePage() {
+  const { data, content } = readContentFile("pages/home.md");
   const featured = getFeaturedProjects().slice(0, 3);
   const recentPosts = getAllPostMeta().slice(0, 3);
 
@@ -11,14 +30,12 @@ export default function HomePage() {
     <div className="space-y-16">
       {/* Hero */}
       <section className="space-y-5">
-        <h1 className="text-4xl font-bold sm:text-5xl">Hi, I&apos;m Michael.</h1>
-        <p className="max-w-prose text-lg leading-relaxed text-slate-ink/80">
-          I&apos;m an incoming Electrical &amp; Computer Engineering student,
-          interested in networking, cybersecurity, and building things that work
-          end to end. Previously I did AI research at Goethe University Frankfurt.
-        </p>
-        <p className="font-mono text-sm text-slate-ink/60">
-          📍 Frankfurt · Incoming ECE student · Currently:{" "}
+        <h1 className="text-4xl font-bold sm:text-5xl">{data.heading}</h1>
+        <div className="max-w-prose space-y-4 text-lg leading-relaxed text-slate-ink/80">
+          <PageText source={content} />
+        </div>
+        <p className="font-mono text-sm text-slate-ink/65">
+          📍 {site.location} · {site.status} · Currently:{" "}
           <Link href="/now" className="link-accent">
             /now
           </Link>
@@ -49,7 +66,7 @@ export default function HomePage() {
             <h2 className="text-xl font-semibold">Featured projects</h2>
             <Link
               href="/projects"
-              className="font-mono text-xs text-slate-ink/60 hover:text-accent"
+              className="font-mono text-xs text-slate-ink/65 hover:text-accent"
             >
               → View all projects
             </Link>
@@ -69,7 +86,7 @@ export default function HomePage() {
             <h2 className="text-xl font-semibold">Recent posts</h2>
             <Link
               href="/blog"
-              className="font-mono text-xs text-slate-ink/60 hover:text-accent"
+              className="font-mono text-xs text-slate-ink/65 hover:text-accent"
             >
               → All posts
             </Link>
@@ -81,6 +98,13 @@ export default function HomePage() {
           </div>
         </section>
       )}
+
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
     </div>
   );
 }

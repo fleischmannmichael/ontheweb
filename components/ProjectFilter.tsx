@@ -26,7 +26,7 @@ export function ProjectFilter({ projects }: { projects: ProjectMeta[] }) {
         className={`rounded-full border px-3 py-1 font-mono text-xs transition-colors duration-150 ${
           active
             ? "border-accent bg-accent/10 text-accent"
-            : "border-line text-slate-ink/60 hover:border-accent/50 hover:text-accent"
+            : "border-line text-slate-ink/65 hover:border-accent/50 hover:text-accent"
         }`}
       >
         {label}
@@ -48,7 +48,7 @@ export function ProjectFilter({ projects }: { projects: ProjectMeta[] }) {
       </div>
 
       {filtered.length === 0 && (
-        <p className="text-sm text-slate-ink/60">
+        <p className="text-sm text-slate-ink/65">
           No projects in that category yet.
         </p>
       )}

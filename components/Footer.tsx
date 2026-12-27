@@ -5,7 +5,7 @@ export function Footer() {
 
   return (
     <footer className="border-t border-line">
-      <div className="mx-auto flex max-w-content flex-col items-center justify-between gap-3 px-5 py-8 text-sm text-slate-ink/60 sm:flex-row sm:px-6">
+      <div className="mx-auto flex max-w-content flex-col items-center justify-between gap-3 px-5 py-8 text-sm text-slate-ink/65 sm:flex-row sm:px-6">
         <div className="flex items-center gap-4">
           <a
             href={site.github}

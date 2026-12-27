@@ -1,11 +1,12 @@
-import type { Metadata } from "next";
 import { BlogPostRow } from "@/components/BlogPostRow";
 import { getAllPostMeta, type PostMeta } from "@/lib/content";
+import { pageMetadata } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Blog",
   description: "Notes on networking, security, and engineering.",
-};
+  path: "/blog/",
+});
 
 export default function BlogPage() {
   const posts = getAllPostMeta();
@@ -29,12 +30,12 @@ export default function BlogPage() {
       </header>
 
       {posts.length === 0 && (
-        <p className="text-sm text-slate-ink/60">No posts yet.</p>
+        <p className="text-sm text-slate-ink/65">No posts yet.</p>
       )}
 
       {years.map((year) => (
         <section key={year} className="space-y-1">
-          <h2 className="font-mono text-sm text-slate-ink/40">{year}</h2>
+          <h2 className="font-mono text-sm text-slate-ink/65">{year}</h2>
           <div className="divide-y divide-line">
             {byYear[year].map((post) => (
               <BlogPostRow key={post.slug} post={post} />

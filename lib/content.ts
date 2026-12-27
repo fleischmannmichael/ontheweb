@@ -36,6 +36,27 @@ export interface Project extends ProjectMeta {
   content: string;
 }
 
+/** Reads one file under content/, e.g. "pages/now.md". */
+export function readContentFile(file: string) {
+  // The empty options object turns off gray-matter's cache, which would
+  // otherwise hide edits while `npm run dev` is running.
+  return matter(fs.readFileSync(path.join(CONTENT_DIR, file), "utf8"), {});
+}
+
+/**
+ * Returns a frontmatter date as YYYY-MM-DD. YAML turns an unquoted date into a
+ * Date object, so accept both, and stop the build on anything unreadable.
+ */
+export function toDateString(value: unknown, file: string): string {
+  if (!value) return "";
+  const text =
+    value instanceof Date ? value.toISOString().slice(0, 10) : String(value);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(text) || isNaN(Date.parse(text))) {
+    throw new Error(`content/${file}: "${text}" is not a YYYY-MM-DD date`);
+  }
+  return text;
+}
+
 function readMdxFiles(dir: string): { slug: string; raw: string }[] {
   if (!fs.existsSync(dir)) return [];
   return fs
@@ -58,7 +79,7 @@ export function getAllPosts(): Post[] {
       return {
         slug,
         title: data.title ?? slug,
-        date: data.date ?? "",
+        date: toDateString(data.date, `posts/${slug}`),
         tags: data.tags ?? [],
         description: data.description ?? "",
         readingTime: readingTime(content).text,
@@ -92,7 +113,7 @@ export function getAllProjects(): Project[] {
       return {
         slug,
         title: data.title ?? slug,
-        date: data.date ?? "",
+        date: toDateString(data.date, `projects/${slug}`),
         description: data.description ?? "",
         tags: data.tags ?? [],
         categories: data.categories ?? [],
@@ -103,6 +124,10 @@ export function getAllProjects(): Project[] {
       } satisfies Project;
     })
     .sort((a, b) => (a.date < b.date ? 1 : -1));
+}
+
+export function getProjectSlugs(): string[] {
+  return readMdxFiles(PROJECTS_DIR).map(({ slug }) => slug);
 }
 
 export function getFeaturedProjects(): Project[] {
@@ -119,5 +144,6 @@ export function formatDate(date: string): string {
     year: "numeric",
     month: "long",
     day: "numeric",
+    timeZone: "UTC",
   });
 }

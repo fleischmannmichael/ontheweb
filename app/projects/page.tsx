@@ -1,11 +1,12 @@
-import type { Metadata } from "next";
 import { ProjectFilter } from "@/components/ProjectFilter";
 import { getAllProjects } from "@/lib/content";
+import { pageMetadata } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Projects",
   description: "Things I've built — networking, security, and software.",
-};
+  path: "/projects/",
+});
 
 export default function ProjectsPage() {
   const projects = getAllProjects().map(({ content: _content, ...meta }) => meta);
