@@ -148,7 +148,7 @@ export default function ContactPage() {
       </div>
 
       <p className="font-mono text-sm text-slate-ink/65">
-        <span className="text-accent">❯</span> based in Frankfurt · usually
+        <span className="text-accent">❯</span> based in {site.location} · usually
         reply within a day
       </p>
     </div>

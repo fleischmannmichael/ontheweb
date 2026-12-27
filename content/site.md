@@ -5,9 +5,9 @@ name: "Michael"
 fullName: "Michael Fleischmann"
 
 # Shown under the intro on the home page and in the browser tab title.
-status: "Incoming ECE student"
-location: "Frankfurt"
+status: "ECE student at TUM"
+location: "Munich"
 
 # Shown in search results and when someone shares a link to the site.
-description: "Incoming Electrical & Computer Engineering student. Networking, cybersecurity, and building things."
+description: "Electrical & Computer Engineering student at TUM in Munich. Networking, cybersecurity, and building things."
 ---

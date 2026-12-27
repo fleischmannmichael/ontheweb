@@ -1,5 +1,5 @@
 ---
-description: "Incoming Electrical & Computer Engineering student with a background in AI research and an interest in networking and security."
+description: "Electrical & Computer Engineering student at TUM with a background in AI research and an interest in networking and security."
 
 skills:
   - "Python"
@@ -39,15 +39,19 @@ experience:
         skills: ["Artificial Intelligence (AI)", "UX Design", "Chatbot Design"]
 
 education:
+  - school: "Technical University of Munich (TUM)"
+    program: "Electrical & Computer Engineering"
+    date: "Sep 2026 – Present"
   - school: "European School RheinMain (ESRM)"
     program: "International Baccalaureate — HL Physics & Mathematics"
     date: "Sep 2014 – Jul 2026"
     activities: ["MUN President", "BAC Committee President", "Varsity Rugby"]
 ---
 
-I'm Michael, an incoming Electrical & Computer Engineering student. Before that
-I worked as a research collaborator on AI / user-experience design at Goethe
-University Frankfurt, and led BBYO Germany as National President.
+I'm Michael, an Electrical & Computer Engineering student at the Technical
+University of Munich (TUM). Before that I worked as a research collaborator on
+AI / user-experience design at Goethe University Frankfurt, and led BBYO Germany
+as National President.
 
 My interests sit at the intersection of networking, cybersecurity, and embedded
 systems — understanding how things talk to each other, and how to make that

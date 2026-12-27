@@ -136,11 +136,13 @@ export default function AboutPage() {
                 <p className="font-medium text-slate-ink">{edu.school}</p>
                 <p className="text-sm text-slate-ink/80">{edu.program}</p>
                 <p className="font-mono text-xs text-slate-ink/65">{edu.date}</p>
-                <div className="mt-3 flex flex-wrap gap-1.5">
-                  {(edu.activities ?? []).map((activity) => (
-                    <SkillTag key={activity}>{activity}</SkillTag>
-                  ))}
-                </div>
+                {edu.activities && (
+                  <div className="mt-3 flex flex-wrap gap-1.5">
+                    {edu.activities.map((activity) => (
+                      <SkillTag key={activity}>{activity}</SkillTag>
+                    ))}
+                  </div>
+                )}
               </div>
             ))}
           </div>
