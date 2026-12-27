@@ -3,9 +3,9 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { navLinks, site } from "@/lib/site";
+import { navLinks } from "@/lib/nav";
 
-export function NavBar() {
+export function NavBar({ name }: { name: string }) {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -48,7 +48,7 @@ export function NavBar() {
           href="/"
           className="font-mono text-sm font-medium text-slate-ink hover:text-accent"
         >
-          <span className="text-accent">❯</span> {site.name.toLowerCase()}
+          <span className="text-accent">❯</span> {name.toLowerCase()}
         </Link>
 
         {/* Desktop / tablet links */}

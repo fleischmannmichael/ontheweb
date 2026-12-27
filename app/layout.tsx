@@ -3,7 +3,7 @@ import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { NavBar } from "@/components/NavBar";
 import { Footer } from "@/components/Footer";
-import { site } from "@/lib/site";
+import { site, siteTitle } from "@/lib/site";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -19,18 +19,8 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: {
-    default: site.title,
-    template: `%s — ${site.name}`,
-  },
+  title: siteTitle,
   description: site.description,
-  openGraph: {
-    title: site.title,
-    description: site.description,
-    url: site.url,
-    siteName: site.name,
-    type: "website",
-  },
 };
 
 export const viewport: Viewport = {
@@ -47,7 +37,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`}>
       <body className="flex min-h-screen flex-col">
-        <NavBar />
+        <NavBar name={site.name} />
         <main className="mx-auto w-full max-w-content flex-1 px-5 py-12 sm:px-6">
           <div className="animate-fade-in">{children}</div>
         </main>

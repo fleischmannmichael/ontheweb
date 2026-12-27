@@ -8,32 +8,31 @@ import {
   getPostSlugs,
   formatDate,
 } from "@/lib/content";
+import { pageMetadata } from "@/lib/site";
+
+type Props = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
   return getPostSlugs().map((slug) => ({ slug }));
 }
 
-export function generateMetadata({
-  params,
-}: {
-  params: { slug: string };
-}): Metadata {
-  const post = getAllPosts().find((p) => p.slug === params.slug);
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const post = getAllPosts().find((p) => p.slug === slug);
   if (!post) return {};
-  return {
+  return pageMetadata({
     title: post.title,
     description: post.description,
-  };
+    path: `/blog/${slug}/`,
+    type: "article",
+  });
 }
 
-export default function BlogPostPage({
-  params,
-}: {
-  params: { slug: string };
-}) {
+export default async function BlogPostPage({ params }: Props) {
+  const { slug } = await params;
   // Posts are sorted newest-first; use that order for prev/next.
   const posts = getAllPosts();
-  const index = posts.findIndex((p) => p.slug === params.slug);
+  const index = posts.findIndex((p) => p.slug === slug);
   if (index === -1) notFound();
 
   const post = posts[index];
@@ -44,7 +43,7 @@ export default function BlogPostPage({
     <article className="mx-auto max-w-prose">
       <header className="space-y-3 border-b border-line pb-6">
         <h1 className="text-3xl font-bold leading-tight">{post.title}</h1>
-        <div className="flex items-center gap-3 font-mono text-xs text-slate-ink/50">
+        <div className="flex items-center gap-3 font-mono text-xs text-slate-ink/65">
           <time>{formatDate(post.date)}</time>
           <span className="text-line">·</span>
           <span>{post.readingTime}</span>
@@ -68,7 +67,7 @@ export default function BlogPostPage({
           {older && (
             <Link
               href={`/blog/${older.slug}`}
-              className="text-slate-ink/60 hover:text-accent"
+              className="text-slate-ink/65 hover:text-accent"
             >
               ← {older.title}
             </Link>
@@ -78,7 +77,7 @@ export default function BlogPostPage({
           {newer && (
             <Link
               href={`/blog/${newer.slug}`}
-              className="text-slate-ink/60 hover:text-accent"
+              className="text-slate-ink/65 hover:text-accent"
             >
               {newer.title} →
             </Link>

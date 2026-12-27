@@ -1,10 +1,10 @@
-import type { Metadata } from "next";
-import { site } from "@/lib/site";
+import { pageMetadata, site } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Contact",
   description: "Get in touch.",
-};
+  path: "/contact/",
+});
 
 function GitHubIcon() {
   return (
@@ -136,18 +136,18 @@ export default function ContactPage() {
               <span className="block font-medium text-slate-ink group-hover:text-accent">
                 {channel.label}
               </span>
-              <span className="mt-0.5 block break-all font-mono text-xs text-slate-ink/50">
+              <span className="mt-0.5 block break-all font-mono text-xs text-slate-ink/65">
                 {channel.handle}
               </span>
             </span>
-            <span className="mt-auto font-mono text-xs text-slate-ink/40 transition-colors duration-150 group-hover:text-accent">
+            <span className="mt-auto font-mono text-xs text-slate-ink/65 transition-colors duration-150 group-hover:text-accent">
               Reach out →
             </span>
           </a>
         ))}
       </div>
 
-      <p className="font-mono text-sm text-slate-ink/50">
+      <p className="font-mono text-sm text-slate-ink/65">
         <span className="text-accent">❯</span> based in Frankfurt · usually
         reply within a day
       </p>

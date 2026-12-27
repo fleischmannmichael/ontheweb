@@ -10,7 +10,7 @@ export function BlogPostRow({ post }: { post: PostMeta }) {
       <span className="text-slate-ink transition-colors duration-150 group-hover:text-accent">
         {post.title}
       </span>
-      <time className="shrink-0 font-mono text-xs text-slate-ink/50">
+      <time className="shrink-0 font-mono text-xs text-slate-ink/65">
         {formatDate(post.date)}
       </time>
     </Link>

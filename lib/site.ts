@@ -1,11 +1,22 @@
-// Central place for site-wide constants. Edit these to update links everywhere.
+import type { Metadata } from "next";
+import { readContentFile } from "@/lib/content";
+
+const { data } = readContentFile("site.md");
+
+function text(field: string): string {
+  if (!data[field]) throw new Error(`content/site.md: "${field}" is missing`);
+  return String(data[field]);
+}
 
 export const site = {
-  name: "Michael",
-  title: "Michael — Incoming ECE Student",
-  description:
-    "Incoming Electrical & Computer Engineering student. Networking, cybersecurity, and building things.",
-  // Update with your deployed URL once live (used for metadata).
+  // Wording, edited in content/site.md.
+  name: text("name"),
+  fullName: text("fullName"),
+  status: text("status"),
+  location: text("location"),
+  description: text("description"),
+
+  // Links, edited here.
   url: "https://michaelfleischmann.xyz",
   email: "fleischmannmichaelje@gmail.com",
   github: "https://github.com/fleischmannmichael",
@@ -16,11 +27,33 @@ export const site = {
   linkedinHandle: "michael-fleischmann",
 };
 
-export const navLinks = [
-  { href: "/", label: "Home" },
-  { href: "/projects", label: "Projects" },
-  { href: "/blog", label: "Blog" },
-  { href: "/now", label: "Now" },
-  { href: "/about", label: "About" },
-  { href: "/contact", label: "Contact" },
-];
+export const siteTitle = `${site.fullName} — ${site.status}`;
+
+/** Search and link-preview metadata for one page. `path` ends with a slash. */
+export function pageMetadata({
+  title,
+  description = site.description,
+  path,
+  type = "website",
+}: {
+  title?: string;
+  description?: string;
+  path: string;
+  type?: "website" | "article";
+}): Metadata {
+  const fullTitle = title ? `${title} — ${site.fullName}` : siteTitle;
+  return {
+    title: { absolute: fullTitle },
+    description,
+    alternates: { canonical: path },
+    openGraph: {
+      title: fullTitle,
+      description,
+      url: path,
+      siteName: site.fullName,
+      type,
+      images: [{ url: "/og.png", width: 1200, height: 630, alt: site.fullName }],
+    },
+    twitter: { card: "summary_large_image" },
+  };
+}
