@@ -1,15 +1,47 @@
 ---
 title: "High-Dimensional Geometry & Computer Vision"
 date: "2026-03-01"
-description: "Academic research into high-dimensional geometry for image classification — building a 3,072-dimension vector-space dataset and comparing distance metrics."
-tags: ["Python", "NumPy", "Computer Vision", "Research"]
+description: "An image classifier built from first principles: treating pictures as points in 3,072-dimensional space and testing what 'close' should mean."
+tags: ["Python", "NumPy", "Computer Vision", "Linear Algebra"]
 categories: ["AI/ML"]
 github: "https://github.com/fleischmannmichael/IB_Math_AA_Internal_Assessment"
 demo: ""
 featured: false
 ---
 
-Academic research conducted in Frankfurt, Germany. Investigated high-dimensional
-geometry for image classification by building a 3,072-dimension vector-space
-dataset in Python, then compared Euclidean, Manhattan, and Cosine distance
-metrics to evaluate their effect on model accuracy.
+How does a computer tell what is in a picture? I built an image classifier from
+first principles to find out: every image becomes a point in 3,072-dimensional
+space, and linear algebra decides which class it is closest to. I wrote it up as
+a 23-page mathematical investigation for IB Maths: Analysis and Approaches, while
+still at school. My interest in computer vision started during an internship in
+the computer science department at Goethe University.
+
+## The idea
+
+A 32 × 32 colour image is a list of 3,072 numbers, so it can be treated as one
+vector. I averaged the vectors of each class into a centre point, then gave a new
+image the label of the nearest centre.
+
+## The experiment
+
+I collected 90 images: 30 pizza slices, 30 whole pizzas and 30 pizza boxes. They
+share similar colours but have different shapes. For each class, 25 images built
+the centre and 5 were kept aside for testing. I wrote the pipeline in Python and
+compared three ways of measuring distance.
+
+## Results
+
+- **Cosine distance:** 12 of 15 correct (80%), including every pizza box.
+- **Euclidean distance:** 11 of 15 correct (73%).
+- **Manhattan distance:** 11 of 15 correct (73%).
+
+Cosine distance compares the direction of two vectors and ignores their length,
+so it is less affected by how bright an image is.
+
+## What went wrong
+
+The slices pointed in different directions, so their average was a blurry, round
+shape that was easy to confuse with a whole pizza. The model has no sense of
+rotation. Rotating every slice to the same orientation first would be my next
+step. With only 15 test images, the gap between the three measures is a single
+image, so I see it as a hint rather than proof.
