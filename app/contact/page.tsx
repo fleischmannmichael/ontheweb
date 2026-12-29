@@ -107,8 +107,8 @@ export default function ContactPage() {
       <header className="space-y-4">
         <h1 className="text-3xl font-bold sm:text-4xl">Contact</h1>
         <p className="max-w-prose text-lg leading-relaxed text-slate-ink/80">
-          Open to internships and project collaborations, especially in AI and
-          hardware. Email is the best way to reach me.
+          Open to internships and project collaborations. Email is the best way to
+          reach me.
         </p>
       </header>
 
