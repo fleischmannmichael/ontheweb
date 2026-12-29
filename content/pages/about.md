@@ -1,12 +1,14 @@
 ---
-description: "Electrical & Computer Engineering student at TUM with a background in AI research and an interest in networking and security."
+description: "Electrical & Computer Engineering student at TUM in Munich. Interested in AI automation with human autonomy, and edge and physical AI."
 
 skills:
   - "Python"
+  - "TypeScript"
   - "C"
   - "C++"
-  - "Networking basics"
+  - "Networking"
   - "Linux"
+  - "Docker"
   - "Git"
   - "Computer vision"
   - "Embedded systems"
@@ -52,11 +54,12 @@ education:
     activities: ["MUN President", "BAC Committee President", "Varsity Rugby"]
 ---
 
-I'm Michael, an Electrical & Computer Engineering student at the Technical
-University of Munich (TUM). I'm also a research collaborator on applied AI at
-Goethe University Frankfurt, and before university I led BBYO Germany as National
-President.
+I study Electrical and Computer Engineering at TUM in Munich, and right now that's
+my focus.
 
-My interests sit at the intersection of networking, cybersecurity, and embedded
-systems — understanding how things talk to each other, and how to make that
-communication robust and secure.
+I'm interested in AI automation with human autonomy, and in where AI and hardware
+meet: edge and physical AI, and compute built for AI.
+
+At Goethe University Frankfurt, I've been designing safeguards for an AI-assisted
+tool that moves university websites to a new system, where uncertain decisions go
+to a person. Before university, I led BBYO Germany as National President.

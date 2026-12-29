@@ -9,7 +9,12 @@ which I started in September 2026.
 
 ## What I'm building
 
-Productivity software, and a chess engine.
+A trading bot for the muniQuant Championship, together with my team.
+
+## What I'm writing
+
+An essay on AI and critical thinking: does relying on AI threaten it, or can that
+reliance be justified as an extension of our own thinking?
 
 ## What I'm reading / watching
 
