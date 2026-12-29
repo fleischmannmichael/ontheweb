@@ -2,11 +2,10 @@
 heading: "Hi, I'm Michael."
 ---
 
-I'm an Electrical & Computer Engineering student at the Technical University of
-Munich (TUM), interested in networking, cybersecurity, and building things that
-work end to end.
+I study Electrical and Computer Engineering at the Technical University of Munich
+(TUM), and right now I'm fully focused on that.
 
-I'm also interested in what AI makes possible in specific, well-defined tasks, as
-long as people keep their autonomy, their critical thinking, and control over the
-result. I've done [academic AI research](/about/), updating and optimising
-internal frameworks.
+Outside my studies, I'm interested in AI automation with human autonomy. I'm also
+drawn to where AI and hardware meet, specifically edge and physical AI, where
+models run on the devices themselves and act in the real world, and compute and
+chip architecture optimised for AI.
