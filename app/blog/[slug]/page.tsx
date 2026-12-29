@@ -13,7 +13,10 @@ import { pageMetadata } from "@/lib/site";
 type Props = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
-  return getPostSlugs().map((slug) => ({ slug }));
+  const slugs = getPostSlugs();
+  // A static export needs at least one path here, so while every post is a draft
+  // this builds one page that shows "not found".
+  return (slugs.length > 0 ? slugs : ["none"]).map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

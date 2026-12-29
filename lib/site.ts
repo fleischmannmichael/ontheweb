@@ -18,10 +18,11 @@ export const site = {
 
   // Links, edited here.
   url: "https://michaelfleischmann.xyz",
-  email: "fleischmannmichaelje@gmail.com",
+  email: "michael.j.fleischmann@tum.de",
   github: "https://github.com/fleischmannmichael",
   linkedin: "https://www.linkedin.com/in/michael-fleischmann-970698305/",
-  cv: "https://drive.google.com/file/d/1o41Ca_MWcS7llixUSKuQjb5EF5g_vawa/view?usp=sharing",
+  // The PDF is public/michael-fleischmann-cv.pdf. Replace that file to update it.
+  cv: "/michael-fleischmann-cv.pdf",
   // Display handles (without the full URL) for compact link labels.
   githubHandle: "fleischmannmichael",
   linkedinHandle: "michael-fleischmann",

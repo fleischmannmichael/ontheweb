@@ -1,0 +1,32 @@
+---
+title: "Dash0 Dashboard Migrator"
+date: "2026-11-08"
+description: "A command-line tool that moves Datadog dashboards and monitors to Dash0, using written rules instead of AI to translate every query."
+tags: ["TypeScript", "CLI", "PromQL", "Observability"]
+categories: ["Developer Tools"]
+github: "https://github.com/amirgulubayli/dash0-dashboard-migrator"
+demo: ""
+featured: true
+---
+
+Built in a team of four at the START hackathon. Rebuilding monitoring dashboards
+by hand is slow, and one wrong alarm can hide an incident. `dd2dash0` reads a
+Datadog account, translates its dashboards, queries and monitors, and imports
+them into Dash0.
+
+I worked on the Dash0 side: importing the results, converting monitors to Dash0
+check rules, and the guided command-line flow.
+
+## How it works
+
+- **No AI in the translation.** A parser, mapping tables and written rules do the
+  work, so the same input always gives the same output.
+- **Nothing is dropped silently.** A query that can't be translated exactly
+  becomes a placeholder holding the original, and the report says why.
+- **A person stays in control.** You review approximate translations before they
+  are imported, and imported alarms start switched off.
+
+## Result
+
+We tested it on Datadog's own public collection of 516 dashboards and 329
+monitors. It translates 92.4% of the 14,172 distinct queries and monitors in it.
