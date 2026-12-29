@@ -1,14 +1,40 @@
 ---
 title: "Privacy & Network Home Lab"
 date: "2026-06-01"
-description: "A compact dual-node Raspberry Pi server running containerized services for network privacy, data routing, and self-hosted infrastructure."
-tags: ["Raspberry Pi", "Docker", "Linux", "Networking"]
+description: "A 3D-printed mini rack that runs my own cloud, keeps my data at home and lets me reach my PC from anywhere."
+tags: ["Raspberry Pi", "Docker", "Linux", "Networking", "Tailscale", "3D Printing"]
 categories: ["Hardware"]
 github: "https://github.com/fleischmannmichael/home-server-project"
 demo: ""
 featured: true
 ---
 
-Built and configured a compact dual-node Raspberry Pi server environment.
-Deployed containerized services to manage localized network privacy, data
-routing, and self-hosted infrastructure.
+## Why local instead of cloud
+
+My passwords, photos and backups are some of the most personal data I have.
+Hosting them myself means I decide where they're stored and who can access them,
+without a monthly subscription or depending on a provider's terms. It's also the
+best way to learn how these systems work.
+
+## What runs on it
+
+A Raspberry Pi 5 (8 GB) is the main server, connected to two 3 TB drives in a
+RAID setup. It hosts my password manager, photo manager, backups and personal
+cloud.
+
+## Remote access
+
+Tailscale is my main VPN into the network, and a Pi Zero adds redundancy, so one
+failure doesn't lock me out. From anywhere, I can connect to my main PC and use
+its GPU for demanding tasks.
+
+## Portability
+
+A GL.iNet Beryl 7 travel router lets the network move with me. In a new flat,
+hotel or student residence, I plug it in and my devices join the same familiar
+network.
+
+## The build
+
+Everything sits in a mini rack with custom 3D-printed inlays and holders, some of
+which I designed myself.
