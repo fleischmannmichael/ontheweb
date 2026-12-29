@@ -110,13 +110,13 @@ export default function ContactPage() {
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-75" />
             <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
           </span>
-          Let&apos;s work together
+          Get in touch
         </span>
-        <h1 className="text-3xl font-bold sm:text-4xl">Let&apos;s connect.</h1>
+        <h1 className="text-3xl font-bold sm:text-4xl">Contact</h1>
         <p className="max-w-prose text-lg leading-relaxed text-slate-ink/80">
-          Whether it&apos;s an internship, a project to collaborate on, or just a
-          conversation about networking, security, or building things — I&apos;d
-          love to hear from you. Email is the fastest way to reach me.
+          I welcome enquiries about internships, research and project
+          collaborations, particularly in AI, hardware and where the two meet.
+          Email is the best way to reach me.
         </p>
       </header>
 
@@ -143,7 +143,7 @@ export default function ContactPage() {
               </span>
             </span>
             <span className="mt-auto font-mono text-xs text-slate-ink/65 transition-colors duration-150 group-hover:text-accent">
-              Reach out →
+              {channel.download ? "Download" : "Reach out"} →
             </span>
           </a>
         ))}
