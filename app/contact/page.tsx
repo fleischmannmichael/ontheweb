@@ -105,18 +105,10 @@ export default function ContactPage() {
   return (
     <div className="space-y-10">
       <header className="space-y-4">
-        <span className="inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-3 py-1 font-mono text-xs text-accent">
-          <span className="relative flex h-2 w-2">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-75" />
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
-          </span>
-          Get in touch
-        </span>
         <h1 className="text-3xl font-bold sm:text-4xl">Contact</h1>
         <p className="max-w-prose text-lg leading-relaxed text-slate-ink/80">
-          I welcome enquiries about internships, research and project
-          collaborations, particularly in AI, hardware and where the two meet.
-          Email is the best way to reach me.
+          Open to internships and project collaborations, especially in AI and
+          hardware. Email is the best way to reach me.
         </p>
       </header>
 
