@@ -4,12 +4,18 @@ import { useMemo, useState } from "react";
 import { ProjectCard } from "@/components/ProjectCard";
 import type { ProjectMeta } from "@/lib/content";
 
+// Filter buttons appear in this order; categories not listed here come last.
+const ORDER = ["AI", "Hardware", "Web Apps", "Tools"];
+const rank = (category: string) => (ORDER.indexOf(category) + 1) || Infinity;
+
 export function ProjectFilter({ projects }: { projects: ProjectMeta[] }) {
   const [activeCategory, setActiveCategory] = useState<string | null>(null);
 
   const categories = useMemo(() => {
     const all = projects.flatMap((p) => p.categories);
-    return Array.from(new Set(all)).sort((a, b) => a.localeCompare(b));
+    return Array.from(new Set(all)).sort(
+      (a, b) => rank(a) - rank(b) || a.localeCompare(b),
+    );
   }, [projects]);
 
   const filtered = activeCategory
