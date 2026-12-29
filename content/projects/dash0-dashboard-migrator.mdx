@@ -1,0 +1,52 @@
+---
+title: "Dash0 Dashboard Migrator"
+date: "2026-11-08"
+description: "Winner of the Dash0 case at the thinc! hackathon: a command-line tool that moves Datadog dashboards and alerts to Dash0 using written rules, not AI."
+tags: ["TypeScript", "CLI", "PromQL", "OpenTelemetry"]
+categories: ["Developer Tools"]
+github: "https://github.com/amirgulubayli/dash0-dashboard-migrator"
+demo: ""
+featured: true
+---
+
+Our team of four built `dd2dash0` at the thinc! hackathon and **won the
+Dash0 case**. It moves a company's monitoring setup from Datadog to Dash0 with one
+command, then reports what made it across and what didn't.
+
+## The problem
+
+Datadog dashboards and alerts are written in Datadog's own query language.
+Rebuilding them by hand for another tool can take weeks, and one alert translated
+wrongly can mean a missed incident. So companies stay where they are.
+
+## My part
+
+I built the rule system and the command-line workflow. The rules make every
+translation explainable and repeatable. The workflow lets a person review the
+result before anything goes live.
+
+## How it works
+
+1. **Read:** it loads every dashboard and alert from the Datadog account.
+2. **Translate:** a parser and written rules convert each query. No AI model
+   touches the queries, so the same input always gives the same output.
+3. **Label:** each item is marked as exact, exact under stated conditions, close
+   within a known margin, or needing a person, with the reason.
+4. **Review:** a person approves approximate panels and each alert. Imported
+   alerts start switched off.
+5. **Check:** it reads everything back from Dash0 and runs the new queries against
+   live data.
+
+## Results
+
+- All 516 dashboards and 329 monitors in Datadog's public library run through it,
+  with translation taking about 5 seconds.
+- 92.4% of the 14,172 distinct queries and monitors in that library translate.
+- With one live Redis database feeding both tools, 13 of 14 panels matched within
+  1%, and the migrated alert fired in Dash0.
+
+## Limits
+
+Only host, Redis, PostgreSQL, NGINX and Kubernetes metrics are mapped so far.
+Anomaly and forecast alerts still need a person, and we tested against one live
+Redis server.

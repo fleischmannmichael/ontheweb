@@ -6,7 +6,7 @@ type Role = {
   title: string;
   meta?: string;
   date: string;
-  length: string;
+  length?: string;
   location?: string;
   description: string;
   skills?: string[];
@@ -50,12 +50,11 @@ export default function AboutPage() {
         </div>
         <a
           href={site.cv}
-          target="_blank"
-          rel="noreferrer"
+          download
           className="inline-flex items-center gap-2 rounded-lg border border-line px-4 py-2 text-sm font-medium text-slate-ink transition-colors duration-150 hover:border-accent/50 hover:text-accent"
         >
-          View résumé / CV
-          <span aria-hidden="true">→</span>
+          Download CV (PDF)
+          <span aria-hidden="true">↓</span>
         </a>
       </header>
 
@@ -99,7 +98,7 @@ export default function AboutPage() {
                   }
                 >
                   {company.roles.map((role) => (
-                    <li key={role.title} className="relative">
+                    <li key={role.title + role.date} className="relative">
                       {company.roles.length > 1 && (
                         <span className="absolute -left-[1.84rem] top-1.5 h-2 w-2 rounded-full bg-accent" />
                       )}
@@ -108,7 +107,8 @@ export default function AboutPage() {
                         <p className="text-sm text-slate-ink/70">{role.meta}</p>
                       )}
                       <p className="font-mono text-xs text-slate-ink/65">
-                        {role.date} · {role.length}
+                        {role.date}
+                        {role.length ? ` · ${role.length}` : ""}
                         {role.location ? ` · ${role.location}` : ""}
                       </p>
                       <p className="mt-2 text-sm leading-relaxed text-slate-ink/80">

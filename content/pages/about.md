@@ -13,6 +13,18 @@ skills:
 
 # Newest first. "duration", "meta" and "location" are optional.
 experience:
+  - org: "Goethe University Frankfurt"
+    roles:
+      - title: "Research Collaborator"
+        date: "Aug 2026 – Present"
+        description: "Designing the safeguards for an AI-assisted tool that migrates university websites to a new content management system. The model can't override machine-checked rules, and uncertain decisions go to a person."
+        skills: ["Artificial Intelligence (AI)", "Human Review", "Formal Verification"]
+      - title: "Research Collaborator"
+        meta: "Internship"
+        date: "Jun 2024 – Sep 2024"
+        length: "4 mos"
+        description: "Contributed under Dr. Ramesh to the user-facing design of an AI student-service chatbot aimed at improving internal university processes."
+        skills: ["Artificial Intelligence (AI)", "UX Design", "Chatbot Design"]
   - org: "BBYO"
     duration: "1 yr 6 mos"
     roles:
@@ -29,14 +41,6 @@ experience:
         location: "Germany"
         description: "Led BBYO Germany, one of BBYO's largest international regions — driving chapter growth, leadership initiatives, and national projects."
         skills: ["Leadership", "Team Management"]
-  - org: "Goethe University Frankfurt"
-    roles:
-      - title: "Research Collaborator"
-        meta: "Internship"
-        date: "Jun 2024 – Sep 2024"
-        length: "4 mos"
-        description: "Contributed under Dr. Ramesh to the user-facing design of an AI student-service chatbot aimed at improving internal university processes."
-        skills: ["Artificial Intelligence (AI)", "UX Design", "Chatbot Design"]
 
 education:
   - school: "Technical University of Munich (TUM)"
@@ -49,9 +53,9 @@ education:
 ---
 
 I'm Michael, an Electrical & Computer Engineering student at the Technical
-University of Munich (TUM). Before that I worked as a research collaborator on
-AI / user-experience design at Goethe University Frankfurt, and led BBYO Germany
-as National President.
+University of Munich (TUM). I'm also a research collaborator on applied AI at
+Goethe University Frankfurt, and before university I led BBYO Germany as National
+President.
 
 My interests sit at the intersection of networking, cybersecurity, and embedded
 systems — understanding how things talk to each other, and how to make that

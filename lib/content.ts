@@ -65,7 +65,9 @@ function readMdxFiles(dir: string): { slug: string; raw: string }[] {
     .map((file) => ({
       slug: file.replace(/\.mdx?$/, ""),
       raw: fs.readFileSync(path.join(dir, file), "utf8"),
-    }));
+    }))
+    // "draft: true" keeps a post or project off the site.
+    .filter(({ raw }) => !matter(raw).data.draft);
 }
 
 // ---------------------------------------------------------------------------

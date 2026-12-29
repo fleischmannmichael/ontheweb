@@ -93,10 +93,11 @@ const channels = [
   },
   {
     label: "Résumé",
-    handle: "View CV",
+    handle: "Download PDF",
     href: site.cv,
     icon: <DocIcon />,
-    external: true,
+    external: false,
+    download: true,
   },
 ];
 
@@ -127,6 +128,7 @@ export default function ContactPage() {
             {...(channel.external
               ? { target: "_blank", rel: "noreferrer" }
               : {})}
+            download={channel.download}
             className="group flex flex-col gap-4 rounded-xl border border-line bg-white/40 p-5 transition-all duration-150 hover:-translate-y-0.5 hover:border-accent/50 hover:shadow-sm"
           >
             <span className="flex h-11 w-11 items-center justify-center rounded-lg bg-accent/10 text-accent transition-colors duration-150 group-hover:bg-accent group-hover:text-cream">
