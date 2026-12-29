@@ -9,5 +9,5 @@ status: "ECE student at TUM"
 location: "Munich"
 
 # Shown in search results and when someone shares a link to the site.
-description: "Electrical & Computer Engineering student at TUM in Munich. Networking, cybersecurity, and building things."
+description: "Electrical & Computer Engineering student at TUM in Munich. Interested in AI automation with human autonomy, and edge and physical AI."
 ---
