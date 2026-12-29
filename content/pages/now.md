@@ -9,8 +9,7 @@ which I started in September 2026.
 
 ## What I'm building
 
-A trading bot for the muniQuant Championship, together with my team. It looks for
-patterns in market history, tests them and then trades on its own.
+A trading bot for the muniQuant Championship, together with my team.
 
 ## What I'm writing
 
